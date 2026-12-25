@@ -31,13 +31,13 @@ lenyomott módosítónál csak azt, amit a kattintás most csinálna.
 
 ```tsx
 import '@harold4/react/styles.css' // egyszer, az app belépési pontján
-import { heldIn, ModifierTooltip, pickAction } from '@harold4/react'
+import { heldIn, ModifierTooltip, pickAction, type ModifierHint } from '@harold4/react'
 
-const actions = [
+const actions: (ModifierHint & { run: () => void })[] = [
   { text: 'format the document', run: format },
   { keys: ['Ctrl'], text: 'minify the document', run: minify },
   { keys: ['Ctrl', 'Shift'], text: 'minify and copy', run: minifyAndCopy },
-] as const
+]
 
 <ModifierTooltip hints={actions}>
   <button onClick={(e) => pickAction(actions, heldIn(e)).run()}>Format</button>
