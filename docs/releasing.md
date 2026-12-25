@@ -42,3 +42,8 @@ verzió megjelent-e az npm-en.
 - Hiba után indítsd újra: ha a `package.json` verziója még nincs az npm-en, azt a kiadást folytatja, új verzió nélkül.
 - A CI kétszer fut a kiadási commitra: a push miatt, és a Publish workflow részeként. Az utóbbi leáll, ha a tag és a
   csomag verziója eltér.
+
+## Demóoldal
+
+Sikeres npm-kiadás után a `.github/workflows/pages.yml` kiteszi a Storybookot a <https://harold4.github.io/neo-ui/>
+címre. Kiadás nélkül, a `main` állapotával: `gh workflow run pages.yml`.

@@ -1,0 +1,45 @@
+# Puts the Storybook on GitHub Pages after every successful npm release, so the demo shows the published version.
+# It follows the Publish workflow instead of the release event: that one runs on the tag, and the github-pages
+# environment only accepts deployments from main.
+name: Demo
+
+on:
+  workflow_run:
+    workflows: [Publish]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+
+jobs:
+  deploy:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # The released commit; empty (the chosen branch) when started by hand
+          ref: ${{ github.event.workflow_run.head_sha }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: apps/storybook/dist
+      - id: deployment
+        uses: actions/deploy-pages@v5

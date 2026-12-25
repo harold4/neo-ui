@@ -3,6 +3,8 @@
 Több React projektben újrahasznosítható, egyedi komponensek. Nem teljes UI-készlet: csak az kerül be, ami a
 MUI-ból hiányzik. MUI mellett beleolvadnak az appba, de MUI nélkül is működnek.
 
+**[Demó](https://harold4.github.io/neo-ui/)**: a komponensek kipróbálható példákkal, a legutóbb kiadott verzióval.
+
 - `packages/react-ui` (`@harold4/react-ui`): a komponensek, Base UI-ra építve, kész CSS-sel.
 - `docs`: komponensenként egy leírás.
 - `apps/storybook`: demóoldal (Storybook), a leírásokkal és kipróbálható példákkal.
