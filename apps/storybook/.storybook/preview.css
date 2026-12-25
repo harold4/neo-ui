@@ -1,0 +1,29 @@
+/* What MUI's CssBaseline sets on the body; its tooltip inherits it. */
+body {
+  line-height: 1.5;
+}
+
+.demo-frame {
+  box-sizing: border-box;
+  padding: 48px 24px;
+  font-family: system-ui, sans-serif;
+}
+
+.demo-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+/* a story on its own page, not embedded in the docs */
+.demo-page {
+  min-height: 100vh;
+}
+
+/* What an app does to theme one tooltip; on :root it would apply to all. */
+.demo-themed {
+  --neo-tooltip-bg: #fff3c4;
+  --neo-tooltip-fg: #3d2f00;
+  --neo-tooltip-radius: 0;
+}

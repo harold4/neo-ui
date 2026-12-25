@@ -7,8 +7,8 @@
     "apps/*"
   ],
   "scripts": {
-    "dev": "npm run dev -w playground",
-    "build": "npm run build -w @harold4/react && npm run build -w playground",
+    "dev": "npm run dev -w @harold4/storybook",
+    "build": "npm run build -w @harold4/react && npm run build -w @harold4/storybook",
     "typecheck": "npm run typecheck --workspaces",
     "test": "npm run test -w @harold4/react"
   },

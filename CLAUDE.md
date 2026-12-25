@@ -4,15 +4,17 @@ Több React projektben újrahasznosítható, egyedi komponensek könyvtára. Tel
 
 ## Stack
 
-npm workspaces, TypeScript, React 19, Base UI. A könyvtárat a `tsc` fordítja (nincs bundler), a playground Vite.
+npm workspaces, TypeScript, React 19, Base UI. A könyvtárat a `tsc` fordítja (nincs bundler), a demóoldal Storybook (Vite).
 
 ## Struktúra
 
 - `packages/react/src`: `index.ts` (publikus API), komponensenként egy fájl, `modifiers.ts` (módosító billentyűk
   logikája), `styles.css` (minden komponens stílusa)
-- `apps/playground/src`: komponensenként egy `<Név>Demo.tsx`
+- `docs/<Név>.md`: a komponens leírása; a Storybook is ezt jeleníti meg
+- `apps/storybook`: `src/<Név>.stories.tsx` és `src/<Név>.mdx`; `src/ThemeFrame.tsx` a választható környezet (MUI
+  nélkül, MUI világos, MUI sötét)
 
-Parancsok és API: `README.md`. Dev-port: 6040. Támogatott: aktuális asztali böngészők.
+Parancsok: `README.md`. Dev-port: 6040. Támogatott: aktuális asztali böngészők.
 
 ## Szabályok
 
@@ -20,5 +22,7 @@ Parancsok és API: `README.md`. Dev-port: 6040. Támogatott: aktuális asztali b
   `var(--neo-..., alapérték)` formában.
 - A `react` és a `react-dom` peerDependency.
 - Relatív import kiterjesztéssel (`./modifiers.ts`): ezt futtatja a `node --test`, a build `.js`-re írja át.
-- Új komponenshez demó és README-szakasz is kell.
+- Új komponenshez story, `docs/<Név>.md` és egy sor a README táblázatában is kell.
+- A MUI csak a Storybook dev-függősége. Az `apps/storybook/src/NeoMuiTheme.tsx` a `docs/ModifierTooltip.md` receptjének
+  másolata: együtt módosítsd őket.
 - A csomag `private`, amíg nincs eldöntve a terjesztés (nyilvános npm vagy GitHub Packages).

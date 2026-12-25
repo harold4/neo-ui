@@ -4,7 +4,8 @@ Több React projektben újrahasznosítható, egyedi komponensek. Nem teljes UI-k
 könyvtárak nem adnak.
 
 - `packages/react` (`@harold4/react`): a komponensek, Base UI-ra építve, kész CSS-sel.
-- `apps/playground`: demóoldal a kézi próbához.
+- `docs`: komponensenként egy leírás.
+- `apps/storybook`: demóoldal (Storybook), a leírásokkal és kipróbálható példákkal.
 
 ## Követelmények
 
@@ -17,12 +18,12 @@ A repó gyökeréből:
 | Parancs             | Mit csinál                                                                              |
 |---------------------|-----------------------------------------------------------------------------------------|
 | `npm install`       | telepíti a függőségeket                                                                 |
-| `npm run dev`       | playground a <http://127.0.0.1:6040> címen; a könyvtár forrását használja, HMR-rel (leállítás: Ctrl+C) |
-| `npm run build`     | a könyvtár (`packages/react/dist`) és a playground buildje                              |
+| `npm run dev`       | Storybook a <http://127.0.0.1:6040> címen; a könyvtár forrását használja, HMR-rel (leállítás: Ctrl+C) |
+| `npm run build`     | a könyvtár (`packages/react/dist`) és a statikus Storybook (`apps/storybook/dist`) buildje |
 | `npm run typecheck` | típusellenőrzés mindkét csomagban                                                       |
 | `npm test`          | a könyvtár egységtesztjei                                                               |
 
-Más porton: `npm run dev -w playground -- --port 61271`.
+Más porton: `npm run dev -w @harold4/storybook -- --port 61271`.
 
 ## Komponensek
 

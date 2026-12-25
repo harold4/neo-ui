@@ -1,0 +1,29 @@
+import { Canvas, Controls, Markdown, Meta } from '@storybook/addon-docs/blocks'
+import * as Stories from './ModifierTooltip.stories.tsx'
+import docs from '../../../docs/ModifierTooltip.md?raw'
+
+<Meta of={Stories} name="Docs" />
+
+<Markdown>{docs}</Markdown>
+
+## Próbáld ki
+
+Vidd az egeret a gombra, majd nyomd le a Ctrl, Shift vagy Alt billentyűt. A környezet (MUI nélkül, MUI világos, MUI
+sötét) a felső eszköztáron váltható.
+
+<Canvas of={Stories.Default} sourceState="none" />
+<Controls of={Stories.Default} />
+
+### Letiltott gomb
+
+<Canvas of={Stories.Disabled} sourceState="none" />
+
+### Egyedi téma
+
+<Canvas of={Stories.Themed} sourceState="none" />
+
+### MUI tooltip mellett
+
+MUI környezetben a kettőnek egyformának kell lennie.
+
+<Canvas of={Stories.BesideMui} sourceState="none" />
