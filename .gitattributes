@@ -1,0 +1,5 @@
+# Line endings: text files are stored with LF in the repository and checked out
+# with LF on every machine, whatever core.autocrlf says there. A CRLF file that
+# gets committed would otherwise put CR bytes into the repo, and a CRLF shell
+# script or Dockerfile breaks inside the Linux container.
+* text=auto eol=lf

@@ -1,0 +1,21 @@
+{
+  "name": "neo-ui",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w playground",
+    "build": "npm run build -w @harold4/react && npm run build -w playground",
+    "typecheck": "npm run typecheck --workspaces",
+    "test": "npm run test -w @harold4/react"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.1.2"
+  }
+}

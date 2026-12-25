@@ -1,0 +1,32 @@
+/* Theming: set the --neo-* variables on :root, or on one tooltip through its
+   className. The defaults are var() fallbacks, so the order of the stylesheets
+   does not matter. */
+
+.neo-tooltip-positioner {
+  z-index: var(--neo-tooltip-z-index, 1500); /* above MUI's modal (1300) */
+}
+
+.neo-tooltip {
+  display: grid;
+  gap: 4px;
+  box-sizing: border-box;
+  max-width: min(var(--neo-tooltip-max-width, 320px), var(--available-width));
+  padding: var(--neo-tooltip-padding, 6px 10px);
+  border-radius: var(--neo-tooltip-radius, 6px);
+  background: var(--neo-tooltip-bg, #2b2f36);
+  color: var(--neo-tooltip-fg, #fff);
+  font: var(--neo-tooltip-font, 500 12px/1.4 system-ui, sans-serif);
+  overflow-wrap: anywhere;
+  transition: opacity 120ms;
+}
+
+.neo-tooltip[data-starting-style],
+.neo-tooltip[data-ending-style] {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .neo-tooltip {
+    transition: none;
+  }
+}
