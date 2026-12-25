@@ -20,7 +20,6 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      # Not the Storybook: its build sometimes never exits, and it must not block a release.
-      - run: npm run build -w @harold4/react-ui
+      - run: npm run build
       - run: npm run typecheck
       - run: npm test
