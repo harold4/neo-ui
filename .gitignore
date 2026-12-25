@@ -3,3 +3,7 @@ dist/
 *.log
 *.tsbuildinfo
 .env*.local
+.devdash/local.txt
+.devdash/local.jsonc
+.devdash/state.json
+.devdash/devdash.schema.json
