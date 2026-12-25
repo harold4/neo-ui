@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import type { StorybookConfig } from '@storybook/react-vite'
 
 const { version } = JSON.parse(
-  readFileSync(new URL('../../../packages/react/package.json', import.meta.url), 'utf8'),
+  readFileSync(new URL('../../../packages/react-ui/package.json', import.meta.url), 'utf8'),
 ) as { version: string }
 
 function gitHash(): string {

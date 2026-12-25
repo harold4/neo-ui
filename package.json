@@ -8,9 +8,9 @@
   ],
   "scripts": {
     "dev": "npm run dev -w @harold4/storybook",
-    "build": "npm run build -w @harold4/react && npm run build -w @harold4/storybook",
+    "build": "npm run build -w @harold4/react-ui && npm run build -w @harold4/storybook",
     "typecheck": "npm run typecheck --workspaces",
-    "test": "npm run test -w @harold4/react"
+    "test": "npm run test -w @harold4/react-ui"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",

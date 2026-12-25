@@ -1,5 +1,5 @@
 import type { Preview } from '@storybook/react-vite'
-import '@harold4/react/styles.css'
+import '@harold4/react-ui/styles.css'
 import './preview.css'
 import { ThemeFrame, type ThemeName } from '../src/ThemeFrame.tsx'
 

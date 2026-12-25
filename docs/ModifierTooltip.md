@@ -8,8 +8,8 @@ Ha a kattintás mindig ugyanazt csinálja, elég egy sima tooltip.
 ## Használat
 
 ```tsx
-import '@harold4/react/styles.css' // egyszer, az app belépési pontján
-import { heldIn, ModifierTooltip, pickAction, type ModifierHint } from '@harold4/react'
+import '@harold4/react-ui/styles.css' // egyszer, az app belépési pontján
+import { heldIn, ModifierTooltip, pickAction, type ModifierHint } from '@harold4/react-ui'
 
 const actions: (ModifierHint & { run: () => void })[] = [
   { text: 'format the document', run: format },

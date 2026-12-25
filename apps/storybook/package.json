@@ -9,7 +9,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@harold4/react": "*",
+    "@harold4/react-ui": "*",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

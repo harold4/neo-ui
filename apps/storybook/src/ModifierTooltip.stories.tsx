@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react'
 import MuiTooltip from '@mui/material/Tooltip'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { heldIn, ModifierTooltip, pickAction, type ModifierHint, type ModifierTooltipProps } from '@harold4/react'
+import { heldIn, ModifierTooltip, pickAction, type ModifierHint, type ModifierTooltipProps } from '@harold4/react-ui'
 import { DemoButton } from './ThemeFrame.tsx'
 
 const FORMAT: ModifierHint[] = [

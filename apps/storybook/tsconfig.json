@@ -2,7 +2,7 @@
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
     "types": ["vite/client", "node"],
-    "paths": { "@harold4/react": ["../../packages/react/src/index.ts"] }
+    "paths": { "@harold4/react-ui": ["../../packages/react-ui/src/index.ts"] }
   },
   "include": ["src", ".storybook", "vite.config.ts"]
 }

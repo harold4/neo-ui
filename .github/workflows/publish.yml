@@ -1,0 +1,39 @@
+# Publishes one package to npm through trusted publishing (OIDC): there is no npm token.
+# The release tag names the package: react-ui-v0.1.1 publishes packages/react-ui at 0.1.1.
+# On npm, every package must name this file as its trusted publisher.
+name: Publish
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    uses: ./.github/workflows/ci.yml
+
+  publish:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      # No dependency cache in a job that can publish.
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts
+      - name: Find the package and check that the tag matches its version
+        run: |
+          dir="packages/${GITHUB_REF_NAME%-v*}"
+          test -f "$dir/package.json"
+          test "${GITHUB_REF_NAME##*-v}" = "$(node -p "require('./$dir/package.json').version")"
+          echo "PACKAGE_DIR=$dir" >> "$GITHUB_ENV"
+      - run: npm publish -w "$PACKAGE_DIR" --access public

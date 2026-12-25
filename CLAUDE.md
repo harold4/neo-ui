@@ -8,7 +8,7 @@ npm workspaces, TypeScript, React 19, Base UI. A könyvtárat a `tsc` fordítja 
 
 ## Struktúra
 
-- `packages/react/src`: `index.ts` (publikus API), komponensenként egy fájl, `modifiers.ts` (módosító billentyűk
+- `packages/react-ui/src`: `index.ts` (publikus API), komponensenként egy fájl, `modifiers.ts` (módosító billentyűk
   logikája), `styles.css` (minden komponens stílusa)
 - `docs/<Név>.md`: a komponens leírása; a Storybook is ezt jeleníti meg
 - `apps/storybook`: `src/<Név>.stories.tsx` és `src/<Név>.mdx`; `src/ThemeFrame.tsx` a választható környezet (MUI
@@ -30,4 +30,6 @@ Parancsok: `README.md`. Dev-port: 6040. Támogatott: aktuális asztali böngész
 - Új komponenshez story, `docs/<Név>.md` és egy sor a README táblázatában is kell.
 - A MUI csak a Storybook dev-függősége. Az `apps/storybook/src/NeoMuiTheme.tsx` a `docs/Theming.md` receptjének
   másolata: együtt módosítsd őket.
-- A csomag `private`, amíg nincs eldöntve a terjesztés (nyilvános npm vagy GitHub Packages).
+- `packages/<név>` = `@harold4/<név>` npm-csomag, saját verzióval. React nélküli kód külön csomagba kerül, amely nem
+  függhet a Reacttől.
+- A repó és a `@harold4/react-ui` npm-csomag nyilvános: ne kerüljön bele privát adat. Kiadás: `docs/releasing.md`.
