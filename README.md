@@ -43,7 +43,8 @@ A kinézetük a MUI-é, MUI-val és anélkül is: [Témázás](docs/Theming.md).
 
 ## Kiadás
 
-Az npm-re GitHub Actions publikál, GitHub release-ből: [docs/releasing.md](docs/releasing.md).
+`pwsh scripts/release.ps1`: verziót emel, pushol, és GitHub release-en keresztül publikál az npm-re. Kapcsolók és
+beállítás: [docs/releasing.md](docs/releasing.md).
 
 ## Licenc
 

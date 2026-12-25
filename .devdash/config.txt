@@ -1,0 +1,25 @@
+# DevDash project config. Syntax: [Section], items (use/wt/run/url,
+# process/action/launch/..., menu ... end), "key: value" property lines.
+configVersion: 1
+project: neo-ui
+
+# Variables usable as ${name} in any string value:   var name = value
+# Environment variables passed to every launched process:   env NAME = value
+#
+# Common buttons (Claude, Explorer, ...) come from
+# %APPDATA%\DevDash\toolbox.txt — edit that file to change them everywhere.
+
+# ./: Node (npm)
+# TODO: port not detected for ./ — add a status.port item
+[Dev]
+process FE (HMR) small
+    id: fe
+    command: npm run dev
+action Release small
+    program: scripts/release.ps1
+    terminal: true
+    pauseOnCompleted: true
+
+[Links]
+url Actions small = ${github.actionsUrl}
+    id: gha

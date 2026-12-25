@@ -24,11 +24,21 @@ npm trust github @harold4/react-ui --repository harold4/neo-ui --file publish.ym
 ## Minden kiadásnál
 
 ```sh
-npm version <patch|minor|major> -w @harold4/react-ui
-git commit -am "chore: release react-ui <verzió>"
-git push
-gh release create react-ui-v<verzió> --target main --generate-notes
+pwsh scripts/release.ps1
 ```
 
-Workspace-ben az `npm version` nem commitol és nem taggel; a taget a `gh release create` hozza létre. A workflow előbb a
-teljes CI-t futtatja, és leáll, ha a tag és a csomag verziója eltér.
+Ugyanezt indítja a DevDash *Release* gombja. A script megkérdezi az emelés mértékét, majd emeli és commitolja a verziót,
+pusholja a `main`-t, megvárja a CI-t, létrehozza a GitHub release-t, megvárja a Publish workflow-t, és ellenőrzi, hogy a
+verzió megjelent-e az npm-en.
+
+| Kapcsoló                      | Mit csinál                                           |
+|-------------------------------|------------------------------------------------------|
+| `-Bump <patch\|minor\|major>` | az emelés mértéke, kérdés nélkül                     |
+| `-Package <mappa>`            | a `packages/` melyik csomagja (alapérték: `react-ui`) |
+| `-Yes`                        | nem kér megerősítést (`-Bump` kell mellé)            |
+| `-DryRun`                     | csak ellenőriz és kiírja a tervet (`-Bump` kell mellé) |
+
+- Tiszta munkafa és a `main` branch kell hozzá, valamint bejelentkezett `gh`.
+- Hiba után indítsd újra: ha a `package.json` verziója még nincs az npm-en, azt a kiadást folytatja, új verzió nélkül.
+- A CI kétszer fut a kiadási commitra: a push miatt, és a Publish workflow részeként. Az utóbbi leáll, ha a tag és a
+  csomag verziója eltér.
