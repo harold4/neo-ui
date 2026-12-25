@@ -1,7 +1,7 @@
 # neo-ui
 
-Több React projektben újrahasznosítható, egyedi komponensek. Nem teljes UI-készlet: csak az kerül be, amit a kész
-könyvtárak nem adnak.
+Több React projektben újrahasznosítható, egyedi komponensek. Nem teljes UI-készlet: csak az kerül be, ami a
+MUI-ból hiányzik. MUI mellett beleolvadnak az appba, de MUI nélkül is működnek.
 
 - `packages/react` (`@harold4/react`): a komponensek, Base UI-ra építve, kész CSS-sel.
 - `docs`: komponensenként egy leírás.
@@ -30,5 +30,7 @@ Más porton: `npm run dev -w @harold4/storybook -- --port 61271`.
 | Komponens                                    | Mire való                                                            |
 |----------------------------------------------|----------------------------------------------------------------------|
 | [ModifierTooltip](docs/ModifierTooltip.md)   | tooltip olyan gombhoz, amelynek a kattintása a Ctrl/Shift/Alt billentyűktől függ |
+
+A kinézetük a MUI-é, MUI-val és anélkül is: [Témázás](docs/Theming.md).
 
 A stíluslapot egyszer kell betölteni, az app belépési pontján: `import '@harold4/react/styles.css'`

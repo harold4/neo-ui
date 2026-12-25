@@ -1,28 +1,63 @@
-/* Theming: set the --neo-* variables on :root, or on one tooltip through its
-   className. The defaults are var() fallbacks, so the order of the stylesheets
-   does not matter. */
+/* The values every component shares. They default to MUI's look: taken from
+   the CSS variables of a MUI theme made with `cssVariables: true`, else MUI's
+   default values. :where() has no specificity, so an app's own :root rule wins
+   whatever the order of the stylesheets. */
+:where(:root) {
+  --neo-color-tooltip-bg: var(--mui-palette-Tooltip-bg, rgba(97, 97, 97, 0.92));
+  --neo-color-tooltip-fg: var(--mui-palette-common-white, #fff);
+  --neo-radius: var(--mui-shape-borderRadius, 4px);
+  /* only its family is used */
+  --neo-font: var(--mui-font-body2, 1rem Roboto, Helvetica, Arial, sans-serif);
+}
 
 .neo-tooltip-positioner {
-  z-index: var(--neo-tooltip-z-index, 1500); /* above MUI's modal (1300) */
+  z-index: var(--neo-tooltip-z-index, var(--mui-zIndex-tooltip, 1500)); /* above MUI's modal (1300) */
 }
 
 .neo-tooltip {
   display: grid;
   gap: 4px;
   box-sizing: border-box;
-  max-width: min(var(--neo-tooltip-max-width, 320px), var(--available-width));
-  padding: var(--neo-tooltip-padding, 6px 10px);
-  border-radius: var(--neo-tooltip-radius, 6px);
-  background: var(--neo-tooltip-bg, #2b2f36);
-  color: var(--neo-tooltip-fg, #fff);
-  font: var(--neo-tooltip-font, 500 12px/1.4 system-ui, sans-serif);
-  overflow-wrap: anywhere;
-  transition: opacity 120ms;
+  max-width: min(var(--neo-tooltip-max-width, 300px), var(--available-width));
+  padding: var(--neo-tooltip-padding, 4px 8px);
+  border-radius: var(--neo-tooltip-radius, var(--neo-radius));
+  background: var(--neo-tooltip-bg, var(--neo-color-tooltip-bg));
+  color: var(--neo-tooltip-fg, var(--neo-color-tooltip-fg));
+  font: var(--neo-font);
+  font-size: var(--neo-tooltip-font-size, 0.6875rem);
+  font-weight: var(--neo-tooltip-font-weight, 500);
+  line-height: inherit; /* as in MUI */
+  overflow-wrap: break-word;
+  /* MUI's Grow */
+  transition:
+    opacity 200ms cubic-bezier(0.4, 0, 0.2, 1),
+    transform 133ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.neo-tooltip[data-side='bottom'] {
+  transform-origin: center top;
+}
+
+.neo-tooltip[data-side='top'] {
+  transform-origin: center bottom;
+}
+
+.neo-tooltip[data-side='left'] {
+  transform-origin: right center;
+}
+
+.neo-tooltip[data-side='right'] {
+  transform-origin: left center;
 }
 
 .neo-tooltip[data-starting-style],
 .neo-tooltip[data-ending-style] {
   opacity: 0;
+  transform: scale(0.75, 0.5625);
+}
+
+.neo-tooltip[data-ending-style] {
+  transition-delay: 0ms, 67ms;
 }
 
 @media (prefers-reduced-motion: reduce) {

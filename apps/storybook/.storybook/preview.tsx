@@ -11,9 +11,11 @@ const preview: Preview = {
         icon: 'paintbrush',
         dynamicTitle: true,
         items: [
-          { value: 'plain', title: 'MUI nélkül' },
+          { value: 'plain', title: 'MUI nélkül, világos' },
+          { value: 'plain-dark', title: 'MUI nélkül, sötét' },
           { value: 'mui-light', title: 'MUI világos' },
           { value: 'mui-dark', title: 'MUI sötét' },
+          { value: 'mui-vars-dark', title: 'MUI sötét, cssVariables' },
         ],
       },
     },

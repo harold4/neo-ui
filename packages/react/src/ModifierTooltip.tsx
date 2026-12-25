@@ -23,6 +23,9 @@ export interface ModifierTooltipProps {
   className?: string
 }
 
+/** The distances MUI's Tooltip keeps from the control and from the window's edge. */
+const MUI_SPACING = { sideOffset: 14, collisionPadding: 2 }
+
 /** Rendered only while open, so a modifier key re-renders no closed tooltip. */
 function Hints({ hints }: { hints: readonly ModifierHint[] }) {
   const held = useHeldModifiers()
@@ -76,7 +79,7 @@ export function ModifierTooltip({
         aria-describedby={open ? id : undefined}
       />
       <Tooltip.Portal>
-        <Tooltip.Positioner className="neo-tooltip-positioner" side={side} align={align} sideOffset={8}>
+        <Tooltip.Positioner className="neo-tooltip-positioner" side={side} align={align} {...MUI_SPACING}>
           <Tooltip.Popup id={id} role="tooltip" className={className ? `neo-tooltip ${className}` : 'neo-tooltip'}>
             <Hints hints={hints} />
           </Tooltip.Popup>
